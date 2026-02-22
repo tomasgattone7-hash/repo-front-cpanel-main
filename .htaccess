@@ -1,0 +1,20 @@
+Options -MultiViews
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# 1) Si existe archivo/carpeta real, no reescribir.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 2) Compatibilidad legacy: /pages/... -> /...
+RewriteRule ^pages/(css|js|assets|Assets|img|partials|admin-finanzas)/(.*)$ /$1/$2 [L,NC,QSA]
+RewriteRule ^pages/?$ / [L,NC,QSA]
+RewriteRule ^pages/(.+?)/?$ /$1 [L,NC,QSA]
+
+# 3) Rutas limpias: /ruta -> /ruta.html (si existe).
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L,NC,QSA]
